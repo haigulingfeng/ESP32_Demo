@@ -9,9 +9,9 @@
 #include "esp_err.h"
 #include "esp_lv_adapter.h"
 #include "lvgl.h"
-#include "lvgl_component_menu.h"
 #include "esp_board_manager_includes.h"
 #include "app_lvgl_runtime.h"
+#include "ui.h"
 
 static const char *TAG = "APP_LVGL_RUNTIME";
 
@@ -183,7 +183,10 @@ esp_err_t app_lvgl_runtime_start(void)
         goto fail;
     }
 
-    lvgl_component_menu_start();
+    esp_lv_adapter_lock(-1);
+    ui_init();
+    esp_lv_adapter_unlock();
+
     return ESP_OK;
 
 fail:

@@ -1,3 +1,15 @@
-idf_component_register(SRCS "main.c" "app_lvgl_runtime.c" "lvgl_component_menu.c"
-                    INCLUDE_DIRS "."
-                    REQUIRES)
+idf_component_register(
+    SRCS
+        "main.c"
+        "app_lvgl_runtime.c"
+        "../user/eez_lvgl_ui/src/ui.c"
+        "../user/eez_lvgl_ui/src/screens.c"
+        "../user/eez_lvgl_ui/src/styles.c"
+        "../user/eez_lvgl_ui/src/images.c"
+    INCLUDE_DIRS
+        "."
+        "../user/eez_lvgl_ui/inc"
+    REQUIRES
+        esp_timer
+        nvs_flash
+)

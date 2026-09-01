@@ -15,14 +15,16 @@ static const char *TAG = "BMGR_DISPLAY_LVGL";
 void app_main(void)
 {
     ESP_LOGI(TAG, "Starting app runtime");
-    esp_err_t ret = app_lvgl_runtime_start();
-    if (ret != ESP_OK) {
+    esp_err_t ret = app_lvgl_runtime_start(); // 初始化启动LVGL
+    if (ret != ESP_OK)
+    {
         ESP_LOGE(TAG, "Runtime start failed: %s", esp_err_to_name(ret));
         return;
     }
 
     /* Keep app_main alive while LVGL task drives the UI */
-    while (true) {
+    while (true)
+    {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
